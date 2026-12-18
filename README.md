@@ -1,7 +1,7 @@
-Vercel link of deployed project : https://vercel.com/acme-513e/cafemanagement
-App link : https://cafemanagement-iota.vercel.app/
-
 # Cafe Management System
+
+**Live Demo:** [https://cafemanagement-iota.vercel.app/](https://cafemanagement-iota.vercel.app/)  
+*(Click the link above to open the deployed project.)*
 
 A Django-based web application for managing cafe operations, deployed on Vercel.
 
