@@ -1,0 +1,72 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}Orders - Cafe Management{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-top:0;">Place New Order</h2>
+    <form method="post" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; align-items:end;">
+        {% csrf_token %}
+        {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <div>
+            <button type="submit" class="btn" style="width:100%;">Create Order</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="margin-top:0;">Recent Orders</h2>
+    {% if orders %}
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Customer</th>
+                <th>Table</th>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>Table {{ order.table_number }}</td>
+                <td>
+                    {{ order.menu_item.name }}
+                    {% if order.menu_item.diet_type == 'VEG' %}
+                    <span class="badge badge-veg">Veg</span>
+                    {% else %}
+                    <span class="badge badge-nonveg">Non-Veg</span>
+                    {% endif %}
+                </td>
+                <td>{{ order.quantity }}</td>
+                <td><strong>₹{{ order.total_price }}</strong></td>
+                <td>
+                    <form method="post" action="{% url 'order_update_status' order.pk %}" style="display:flex; gap:0.4rem;">
+                        {% csrf_token %}
+                        <select name="status" style="width:auto;">
+                            {% for value, label in order.STATUS_CHOICES %}
+                            <option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-outline" style="padding:0.25rem 0.6rem;">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);">No orders placed yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
